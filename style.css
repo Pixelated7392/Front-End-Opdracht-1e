@@ -1,0 +1,204 @@
+/* =========================================
+   Telefoon grid (media queries) - Opdracht 1e
+   Basis code van de docent + .col-1 t/m .col-12
+   ========================================= */
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box; /* padding en border tellen mee in de breedte */
+}
+
+/* CSS variabelen: één plek om de ruimte tussen rijen/kolommen aan te passen */
+:root {
+	--row-gap: 10px;
+	--column-gap: 10px;
+	--column-padding: 10px;
+}
+
+/* De container bevat alle rijen, onder elkaar (flex-direction: column) */
+.container {
+	margin: 0 auto;
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	gap: var(--row-gap);
+	border: 5px solid #f0f;
+}
+
+/* Een rij zet de kolommen naast elkaar */
+.row {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--column-gap);
+}
+
+/* Geldt voor alle classes die beginnen met "col-" (col-1, col-2, ... col-12) */
+[class^="col-"] {
+	padding: var(--column-padding);
+	display: flex;
+	flex-grow: 0;
+	flex-shrink: 1;
+	align-items: center;
+	border: 1px solid #000;
+}
+
+/* =========================================
+   Kolommen: breedte = (100% / 12) * aantalKolommen
+   flex-grow: 0 zorgt dat een kolom niet automatisch
+   de overgebleven ruimte in de rij gaat opvullen.
+   ========================================= */
+
+.col-1 {
+	flex-grow: 0;
+	flex-basis: 8.33%;   /* 100 / 12 * 1  */
+}
+
+.col-2 {
+	flex-grow: 0;
+	flex-basis: 16.66%;  /* 100 / 12 * 2  */
+}
+
+.col-3 {
+	flex-grow: 0;
+	flex-basis: 25%;     /* 100 / 12 * 3  */
+}
+
+.col-4 {
+	flex-grow: 0;
+	flex-basis: 33.33%;  /* 100 / 12 * 4  */
+}
+
+.col-5 {
+	flex-grow: 0;
+	flex-basis: 41.66%;  /* 100 / 12 * 5  */
+}
+
+.col-6 {
+	flex-grow: 0;
+	flex-basis: 50%;     /* 100 / 12 * 6  */
+}
+
+.col-7 {
+	flex-grow: 0;
+	flex-basis: 58.33%;  /* 100 / 12 * 7  */
+}
+
+.col-8 {
+	flex-grow: 0;
+	flex-basis: 66.66%;  /* 100 / 12 * 8  */
+}
+
+.col-9 {
+	flex-grow: 0;
+	flex-basis: 75%;     /* 100 / 12 * 9  */
+}
+
+.col-10 {
+	flex-grow: 0;
+	flex-basis: 83.33%;  /* 100 / 12 * 10 */
+}
+
+.col-11 {
+	flex-grow: 0;
+	flex-basis: 91.66%;  /* 100 / 12 * 11 */
+}
+
+.col-12 {
+	flex-grow: 0;
+	flex-basis: 100%;    /* 100 / 12 * 12 */
+}
+
+/* =========================================
+   Opdracht 1e: media queries
+   Hoe kleiner het scherm, hoe minder kolommen naast elkaar.
+   Elke schermgrootte krijgt een eigen randkleur, zo zie je
+   direct welke media query actief is.
+     groter dan 1200px : roze  (basis code)
+     t/m 1200px        : blauw
+     t/m 992px         : groen  (12 kleine kolommen -> 2 rijen van 6)
+     t/m 768px         : oranje (kleine kolommen -> 2 naast elkaar)
+     t/m 576px         : rood   (alle kolommen 100% breed)
+   ========================================= */
+
+h1 {
+	padding: var(--column-padding);
+}
+
+/* ---------- Laptop: t/m 1200px ---------- */
+@media (max-width: 1200px) {
+	.container {
+		border: 5px solid blue;
+	}
+}
+
+/* ---------- Tablet liggend: t/m 992px ---------- */
+@media (max-width: 992px) {
+	.container {
+		border: 5px solid green;
+	}
+
+	/* Kolommen mogen nu naar een nieuwe regel */
+	.row {
+		flex-wrap: wrap;
+	}
+
+	/* Met flex-wrap moet de ruimte tussen de kolommen (gap) meegerekend
+	   worden, anders past een rij net niet en springt hij naar beneden.
+	   Formule: (100% - (aantal per rij - 1) x gap) / aantal per rij */
+	.col-2 {
+		flex-basis: calc((100% - 5 * var(--column-gap)) / 6); /* 6 per rij */
+	}
+
+	.col-3 {
+		flex-basis: calc((100% - 3 * var(--column-gap)) / 4); /* 4 per rij */
+	}
+
+	.col-4 {
+		flex-basis: calc((100% - 2 * var(--column-gap)) / 3); /* 3 per rij */
+	}
+
+	.col-6 {
+		flex-basis: calc((100% - var(--column-gap)) / 2);     /* 2 per rij */
+	}
+
+	/* Andere verdeling: col-1 wordt even breed als col-2,
+	   dus 12 kolommen worden 2 rijen van 6 */
+	.col-1 {
+		flex-basis: calc((100% - 5 * var(--column-gap)) / 6);
+	}
+}
+
+/* ---------- Tablet staand: t/m 768px ---------- */
+@media (max-width: 768px) {
+	.container {
+		border: 5px solid orange;
+	}
+
+	/* Kleine kolommen worden half zo breed: 2 naast elkaar */
+	.col-1,
+	.col-2,
+	.col-3,
+	.col-6 {
+		flex-basis: calc((100% - var(--column-gap)) / 2);
+	}
+
+	/* 3 kolommen naast elkaar wordt te krap: col-4 wordt volle breedte */
+	.col-4 {
+		flex-basis: 100%;
+	}
+}
+
+/* ---------- Telefoon: t/m 576px (de opdracht) ---------- */
+@media (max-width: 576px) {
+	.container {
+		border: 5px solid red;
+	}
+
+	/* Kolommen onder elkaar in plaats van naast elkaar.
+	   Bij flex-direction: column worden alle kolommen 100% breed. */
+	.row {
+		flex-direction: column;
+	}
+}
